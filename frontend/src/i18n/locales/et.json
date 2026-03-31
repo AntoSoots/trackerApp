@@ -41,7 +41,7 @@
     "title": "BBQ Monitor",
     "probe": "Andur {{index}}",
     "ambient": "Ümbritsev",
-    "target": "Sihttempratuur",
+    "target": "Sihttemperatuur",
     "currentTemp": "Praegu: {{temp}}°C",
     "stall": {
       "detected": "Seisak tuvastatud",
