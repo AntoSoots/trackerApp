@@ -1,0 +1,100 @@
+version: '3.9'
+
+services:
+  # ─── Database: TimescaleDB (PostgreSQL with time-series extension) ───────────
+  timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    container_name: trackerapp-timescaledb
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: trackerdb
+      POSTGRES_USER: trackeruser
+      POSTGRES_PASSWORD: ${TIMESCALEDB_PASSWORD:-changeme_in_production}
+    ports:
+      - "5432:5432"
+    volumes:
+      - timescaledb_data:/var/lib/postgresql/data
+      - ./docker/timescaledb/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trackeruser -d trackerdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─── Message Broker: RabbitMQ with STOMP plugin ──────────────────────────────
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    container_name: trackerapp-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-trackeruser}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-changeme_in_production}
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+      - "61613:61613"
+    command: >
+      sh -c "rabbitmq-plugins enable rabbitmq_stomp rabbitmq_web_stomp && rabbitmq-server"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+
+  # ─── Identity Provider: Keycloak (OAuth2 / OpenID Connect) ──────────────────
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    container_name: trackerapp-keycloak
+    restart: unless-stopped
+    command: start-dev
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin_changeme}
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://timescaledb:5432/keycloakdb
+      KC_DB_USERNAME: trackeruser
+      KC_DB_PASSWORD: ${TIMESCALEDB_PASSWORD:-changeme_in_production}
+      KC_HOSTNAME: ${KC_HOSTNAME:-localhost}
+    ports:
+      - "8180:8080"
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+
+  # ─── Backend: Spring Boot 4 / Java 25 ───────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: trackerapp-backend
+    restart: unless-stopped
+    environment:
+      TIMESCALEDB_URL: jdbc:postgresql://timescaledb:5432/trackerdb
+      TIMESCALEDB_USER: trackeruser
+      TIMESCALEDB_PASSWORD: ${TIMESCALEDB_PASSWORD:-changeme_in_production}
+      OAUTH2_ISSUER_URI: http://keycloak:8080/realms/trackerapp
+      OAUTH2_JWK_SET_URI: http://keycloak:8080/realms/trackerapp/protocol/openid-connect/certs
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 61613
+      INKBIRD_SOURCE: ${INKBIRD_SOURCE:-home-assistant}
+      HA_URL: ${HA_URL:-http://homeassistant.local:8123}
+      HA_TOKEN: ${HA_TOKEN:-}
+      SERVER_PORT: 8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/actuator/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+volumes:
+  timescaledb_data:
+    driver: local

@@ -1,0 +1,68 @@
+{
+  "common": {
+    "appName": "TrackerApp",
+    "loading": "Laadimine...",
+    "error": "Tekkis viga",
+    "retry": "Proovi uuesti",
+    "noData": "Andmed puuduvad",
+    "settings": "Seaded",
+    "language": "Keel"
+  },
+  "tabs": {
+    "dashboard": "Armatuurlaud",
+    "health": "Tervis",
+    "bbq": "BBQ Monitor"
+  },
+  "dashboard": {
+    "title": "Armatuurlaud",
+    "subtitle": "IoT ja tervise ülevaade",
+    "devices": "Ühendatud seadmed",
+    "latestInsights": "Viimased AI tähelepanekud",
+    "noInsights": "Tähelepanekuid pole. Kõik tundub korras!"
+  },
+  "health": {
+    "title": "Tervise monitor",
+    "heartRate": "Südame löögisagedus",
+    "hrv": "Südame löögisageduse varieeruvus",
+    "spo2": "Vere hapnikusisaldus",
+    "steps": "Sammud",
+    "stress": "Stressitase",
+    "unit": {
+      "bpm": "lpm",
+      "ms": "ms",
+      "percent": "%",
+      "count": "sammu"
+    },
+    "sync": "Sünkrooni Health Connectist",
+    "insights": "AI tervisenõuanded",
+    "lastSynced": "Viimati sünkroonitud: {{time}}"
+  },
+  "bbq": {
+    "title": "BBQ Monitor",
+    "probe": "Andur {{index}}",
+    "ambient": "Ümbritsev",
+    "target": "Sihttemperatuur",
+    "currentTemp": "Praegu: {{temp}}°C",
+    "stall": {
+      "detected": "Seisak tuvastatud",
+      "description": "Temperatuur on tasandunud. Vaata AI soovitusi."
+    },
+    "session": {
+      "start": "Alusta seanss",
+      "end": "Lõpeta seanss",
+      "active": "Seanss aktiivne",
+      "duration": "Kestus: {{duration}}"
+    },
+    "insights": "AI BBQ nõuanded"
+  },
+  "severity": {
+    "INFO": "Info",
+    "WARNING": "Hoiatus",
+    "ALERT": "Häire"
+  },
+  "errors": {
+    "networkError": "Võrgu viga. Kontrollige ühendust.",
+    "authError": "Autentimine ebaõnnestus. Palun logige uuesti sisse.",
+    "deviceNotFound": "Seadet ei leitud või pole ühendatud."
+  }
+}

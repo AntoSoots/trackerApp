@@ -1,0 +1,68 @@
+{
+  "common": {
+    "appName": "TrackerApp",
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "retry": "Retry",
+    "noData": "No data available",
+    "settings": "Settings",
+    "language": "Language"
+  },
+  "tabs": {
+    "dashboard": "Dashboard",
+    "health": "Health",
+    "bbq": "BBQ Monitor"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "IoT & Health Overview",
+    "devices": "Connected Devices",
+    "latestInsights": "Latest AI Insights",
+    "noInsights": "No insights yet. All looks good!"
+  },
+  "health": {
+    "title": "Health Monitor",
+    "heartRate": "Heart Rate",
+    "hrv": "HRV",
+    "spo2": "SpO₂",
+    "steps": "Steps",
+    "stress": "Stress Level",
+    "unit": {
+      "bpm": "bpm",
+      "ms": "ms",
+      "percent": "%",
+      "count": "steps"
+    },
+    "sync": "Sync from Health Connect",
+    "insights": "AI Health Insights",
+    "lastSynced": "Last synced: {{time}}"
+  },
+  "bbq": {
+    "title": "BBQ Monitor",
+    "probe": "Probe {{index}}",
+    "ambient": "Ambient",
+    "target": "Target",
+    "currentTemp": "Current: {{temp}}°C",
+    "stall": {
+      "detected": "Stall Detected",
+      "description": "Temperature has plateaued. See AI suggestions."
+    },
+    "session": {
+      "start": "Start Session",
+      "end": "End Session",
+      "active": "Session Active",
+      "duration": "Duration: {{duration}}"
+    },
+    "insights": "AI BBQ Insights"
+  },
+  "severity": {
+    "INFO": "Info",
+    "WARNING": "Warning",
+    "ALERT": "Alert"
+  },
+  "errors": {
+    "networkError": "Network error. Please check your connection.",
+    "authError": "Authentication failed. Please log in again.",
+    "deviceNotFound": "Device not found or not connected."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "TrackerApp",
+    "slug": "trackerapp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#1a1a2e"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.trackerapp.mobile",
+      "infoPlist": {
+        "NSHealthShareUsageDescription": "TrackerApp reads your health data to monitor heart rate and HRV.",
+        "NSHealthUpdateUsageDescription": "TrackerApp writes workout data to Apple Health."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#1a1a2e"
+      },
+      "package": "com.trackerapp.mobile",
+      "permissions": [
+        "android.permission.health.READ_HEART_RATE",
+        "android.permission.health.READ_HEART_RATE_VARIABILITY",
+        "android.permission.health.READ_STEPS",
+        "android.permission.health.READ_SLEEP"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-localization"
+    ],
+    "scheme": "trackerapp",
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    }
+  }
+}
