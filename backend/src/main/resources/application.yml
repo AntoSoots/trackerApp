@@ -1,0 +1,66 @@
+spring:
+  application:
+    name: trackerapp-backend
+
+  datasource:
+    url: ${TIMESCALEDB_URL:jdbc:postgresql://localhost:5432/trackerdb}
+    username: ${TIMESCALEDB_USER:trackeruser}
+    password: ${TIMESCALEDB_PASSWORD:changeme}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        default_schema: public
+        jdbc:
+          time_zone: UTC
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${OAUTH2_ISSUER_URI:https://auth.trackerapp.local/realms/trackerapp}
+          jwk-set-uri: ${OAUTH2_JWK_SET_URI:https://auth.trackerapp.local/realms/trackerapp/protocol/openid-connect/certs}
+
+  websocket:
+    broker:
+      relay-host: ${RABBITMQ_HOST:localhost}
+      relay-port: ${RABBITMQ_PORT:61613}
+
+server:
+  port: ${SERVER_PORT:8080}
+  compression:
+    enabled: true
+  http2:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+
+trackerapp:
+  polling:
+    interval-ms: ${POLLING_INTERVAL_MS:300000}
+  inkbird:
+    source: ${INKBIRD_SOURCE:home-assistant}
+    ha-url: ${HA_URL:http://homeassistant.local:8123}
+    ha-token: ${HA_TOKEN:}
+    probe-count: ${INKBIRD_PROBE_COUNT:2}
+
+logging:
+  level:
+    com.trackerapp: INFO
+    org.springframework.security: WARN
