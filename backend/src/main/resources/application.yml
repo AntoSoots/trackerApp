@@ -59,6 +59,8 @@ trackerapp:
     ha-url: ${HA_URL:http://homeassistant.local:8123}
     ha-token: ${HA_TOKEN:}
     probe-count: ${INKBIRD_PROBE_COUNT:2}
+  websocket:
+    allowed-origins: ${WEBSOCKET_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:8080}
 
 logging:
   level:

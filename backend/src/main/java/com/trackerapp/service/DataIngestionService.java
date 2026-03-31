@@ -73,8 +73,15 @@ public class DataIngestionService {
             entity.setTime(reading.timestamp());
             entity.setDeviceId(reading.deviceId());
             entity.setSessionId(reading.metadata().getOrDefault("sessionId", "default"));
-            entity.setProbeIndex(Integer.parseInt(
-                reading.metadata().getOrDefault("probe", "1")));
+            String probeStr = reading.metadata().getOrDefault("probe", "1");
+            int probeIndex;
+            try {
+                probeIndex = Integer.parseInt(probeStr);
+            } catch (NumberFormatException e) {
+                log.warning("Invalid probe index value '" + probeStr + "', defaulting to 1");
+                probeIndex = 1;
+            }
+            entity.setProbeIndex(probeIndex);
             entity.setTemperatureCelsius(reading.value());
             tempRepo.save(entity);
         } else {
